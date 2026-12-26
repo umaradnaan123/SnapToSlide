@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How SnapToSlide Works – Audio &amp; Voice Engine | SnapToSlide</title>
+    <meta
+      name="description"
+      content="Discover how SnapToSlide processes PDF, PPTX, and DOCX files locally and detects finger snaps and exact voice commands in real time."
+    />
+    <link rel="canonical" href="https://umaradnaan123.github.io/SnapToSlide/how-it-works/" />
+    <link rel="icon" type="image/svg+xml" href="/SnapToSlide/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SnapToSlide", "item": "https://umaradnaan123.github.io/SnapToSlide/" },
+          { "@type": "ListItem", "position": 2, "name": "How It Works", "item": "https://umaradnaan123.github.io/SnapToSlide/how-it-works/" }
+        ]
+      }
+    </script>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; background: #07080f; color: #e2e8f0; margin: 0; line-height: 1.7; }
+      main { max-width: 840px; margin: 0 auto; padding: 48px 20px; }
+      h1 { font-size: 2.2rem; color: #fff; margin-bottom: 12px; }
+      h2 { font-size: 1.35rem; color: #93c5fd; margin-top: 32px; }
+      a.cta { display: inline-block; margin-top: 20px; padding: 12px 24px; border-radius: 12px; background: linear-gradient(90deg, #2563eb, #9333ea); color: #fff; text-decoration: none; font-weight: 600; }
+      nav a { color: #94a3b8; margin-right: 16px; text-decoration: none; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Breadcrumb">
+        <a href="/SnapToSlide/">← Back to SnapToSlide App</a>
+        <a href="/SnapToSlide/gesture-controlled-presentation/">Hands-Free</a>
+        <a href="/SnapToSlide/faq/">FAQ</a>
+      </nav>
+      <h1>How SnapToSlide Works</h1>
+      <h2>1. Client-Side Document Rendering</h2>
+      <p>
+        PDFs are rendered with PDF.js, PowerPoint (PPTX) decks are parsed with JSZip, and Word (DOCX) files are converted with Mammoth—entirely inside your browser.
+      </p>
+      <h2>2. High-Frequency Finger Snap Detection</h2>
+      <p>
+        Using the Web Audio API, SnapToSlide monitors the 2kHz–6kHz frequency band for sharp snap transients while filtering out low-frequency speech and background noise.
+      </p>
+      <h2>3. Strict Voice Recognition</h2>
+      <p>
+        The Web Speech API listens exclusively for <em>"Next"</em> and <em>"Previous"</em>, ignoring unrelated words and sentences.
+      </p>
+      <a class="cta" href="/SnapToSlide/">Open SnapToSlide</a>
+    </main>
+  </body>
+</html>

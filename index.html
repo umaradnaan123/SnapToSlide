@@ -3,13 +3,126 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AeroSlide AI — Gesture-Controlled Presentation & Document Viewer</title>
+    <title>SnapToSlide – AI Snap &amp; Voice Presentation Controller</title>
+    <meta
+      name="description"
+      content="Control PDF, PPTX, and DOCX slides hands-free with finger snap detection and strict Next/Previous voice commands. Free, private, browser-based."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://umaradnaan123.github.io/SnapToSlide/" />
+    <link rel="icon" type="image/svg+xml" href="/SnapToSlide/favicon.svg" />
+    <meta name="theme-color" content="#07080f" />
+
+    <!-- Search Engine Verification (Replace placeholders with your actual codes) -->
+    <!-- <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" /> -->
+    <!-- <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" /> -->
+    <!-- <meta name="yandex-verification" content="YOUR_YANDEX_VERIFICATION_CODE" /> -->
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SnapToSlide" />
+    <meta property="og:title" content="SnapToSlide – AI Snap &amp; Voice Presentation Controller" />
+    <meta
+      property="og:description"
+      content="Control PDF, PPTX, and DOCX slides hands-free with finger snap detection and strict Next/Previous voice commands. Free, private, browser-based."
+    />
+    <meta property="og:url" content="https://umaradnaan123.github.io/SnapToSlide/" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SnapToSlide – AI Snap &amp; Voice Presentation Controller" />
+    <meta
+      name="twitter:description"
+      content="Hands-free presentation controller for PDF, PPTX, and DOCX using finger snaps and voice commands."
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "SnapToSlide",
+            "url": "https://umaradnaan123.github.io/SnapToSlide/",
+            "description": "Free browser-based hands-free presentation controller using finger snap detection and voice commands."
+          },
+          {
+            "@type": "Organization",
+            "name": "SnapToSlide",
+            "url": "https://umaradnaan123.github.io/SnapToSlide/"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "SnapToSlide – AI Gesture & Voice Controlled Presentation Tool",
+            "url": "https://umaradnaan123.github.io/SnapToSlide/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+            "browserRequirements": "Requires a modern browser with Web Audio API and Web Speech API support (Chrome, Edge, Safari).",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "SnapToSlide",
+            "applicationCategory": "PresentationApplication",
+            "operatingSystem": "Web Browser",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I change slides without touching a keyboard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. SnapToSlide lets you advance slides by snapping your fingers near your microphone or by saying Next or Previous."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does voice-controlled slide navigation work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SnapToSlide uses your browser's Web Speech API to listen strictly for the exact commands Next and Previous, ignoring unrelated conversation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is SnapToSlide free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, SnapToSlide is 100% free, requires no account or subscription, and processes all documents locally in your browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which browsers support SnapToSlide?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Google Chrome, Microsoft Edge, and Safari support both finger snap detection and voice command navigation."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#07080f] text-slate-100 antialiased selection:bg-purple-500/30 selection:text-purple-200">
     <div id="root"></div>

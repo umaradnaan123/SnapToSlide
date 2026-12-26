@@ -566,6 +566,40 @@ export function App() {
           </div>
         </aside>
       </main>
+
+      {/* SEO Guides, Internal Links & FAQ Footer */}
+      <footer className={`max-w-[1600px] mx-auto px-4 md:px-6 pb-10 pt-4 border-t ${isDark ? 'border-white/10 text-slate-400' : 'border-slate-200 text-slate-600'}`}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+          <div className="space-y-2">
+            <h2 className={`text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+              SnapToSlide – Hands-Free Presentation Controller
+            </h2>
+            <p className="leading-relaxed">
+              Control PDF, PPTX, PPT, DOCX, and Markdown slides without touching your keyboard. Uses local browser audio processing for finger snap detection and strict &quot;Next&quot; / &quot;Previous&quot; voice commands.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h2 className={`text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+              Guides &amp; Resources
+            </h2>
+            <ul className="space-y-1">
+              <li><a className="hover:underline" href="/SnapToSlide/gesture-controlled-presentation/">Hands-Free Presentation Controller</a></li>
+              <li><a className="hover:underline" href="/SnapToSlide/voice-controlled-slides/">Voice-Controlled Slides (Next &amp; Previous)</a></li>
+              <li><a className="hover:underline" href="/SnapToSlide/how-to-control-powerpoint-with-gestures/">How to Control PowerPoint &amp; PDFs</a></li>
+              <li><a className="hover:underline" href="/SnapToSlide/presentation-without-remote/">Present Without a Remote Clicker</a></li>
+              <li><a className="hover:underline" href="/SnapToSlide/how-it-works/">How SnapToSlide Works</a></li>
+              <li><a className="hover:underline" href="/SnapToSlide/faq/">Frequently Asked Questions</a></li>
+            </ul>
+          </div>
+          <div className="space-y-2">
+            <h2 className={`text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+              Quick FAQ
+            </h2>
+            <p><strong>Is SnapToSlide free?</strong> Yes, 100% free with local browser processing.</p>
+            <p><strong>Which browsers work?</strong> Chrome, Edge, and Safari.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
