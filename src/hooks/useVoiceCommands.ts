@@ -13,7 +13,7 @@ interface SpeechRecognitionEventLike {
     length: number;
     [index: number]: {
       isFinal: boolean;
-      [index: number]: { transcript: string };
+      [index: number]: { transcript: string; confidence?: number };
     };
   };
 }
@@ -64,26 +64,26 @@ export function useVoiceCommands({ enabled, onCommand }: UseVoiceCommandsProps) 
       const startIdx = event.resultIndex ?? event.results.length - 1;
       for (let i = startIdx; i < event.results.length; i++) {
         const result = event.results[i];
+        const alt = result[0];
+        const confidence = alt.confidence ?? 1;
 
-        const cleaned = result[0].transcript
+        // Ignore low-confidence noise/disturbances
+        if (!result.isFinal && confidence < 0.65) continue;
+
+        const cleaned = alt.transcript
           .replace(/[.,!?;:'"]/g, '')
           .trim()
           .toLowerCase();
 
-        if (!cleaned) continue;
-        setLastTranscript(cleaned);
+        // Strictly accept ONLY exact "next" or "previous"
+        if (cleaned !== 'next' && cleaned !== 'previous') continue;
 
         const now = performance.now();
         if (now - lastTriggerRef.current < 900) continue;
 
-        // Strictly match ONLY exact "next" or "previous"
-        if (cleaned === 'next') {
-          lastTriggerRef.current = now;
-          onCommandRef.current('next', cleaned);
-        } else if (cleaned === 'previous') {
-          lastTriggerRef.current = now;
-          onCommandRef.current('prev', cleaned);
-        }
+        lastTriggerRef.current = now;
+        setLastTranscript(cleaned);
+        onCommandRef.current(cleaned === 'next' ? 'next' : 'prev', cleaned);
       }
     };
 
