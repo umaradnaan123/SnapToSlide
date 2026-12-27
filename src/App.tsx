@@ -575,7 +575,7 @@ export function App() {
               SnapToSlide – Hands-Free Presentation Controller
             </h2>
             <p className="leading-relaxed">
-              Control PDF, PPTX, PPT, DOCX, and Markdown slides without touching your keyboard. Uses local browser audio processing for finger snap detection and strict &quot;Next&quot; / &quot;Previous&quot; voice commands.
+              Free online presentation controller &amp; hands-free presentation software. Control PowerPoint (PPTX), PDF, DOCX, and Markdown slides without a remote using local finger snap detection and strict &quot;Next&quot; / &quot;Previous&quot; voice commands.
             </p>
           </div>
           <div className="space-y-2">
