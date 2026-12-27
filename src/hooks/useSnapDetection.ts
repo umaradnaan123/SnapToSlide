@@ -27,10 +27,17 @@ export function useSnapDetection({ enabled, sensitivity, onSnap }: UseSnapDetect
     let rafId = 0;
     let cancelled = false;
     let prevHigh = 0;
+    let noiseFloor = 10;
 
     async function startAudio() {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: false,
+          },
+        });
         if (cancelled) {
           stream.getTracks().forEach((t) => t.stop());
           return;
@@ -39,7 +46,7 @@ export function useSnapDetection({ enabled, sensitivity, onSnap }: UseSnapDetect
         const source = audioCtx.createMediaStreamSource(stream);
         const analyser = audioCtx.createAnalyser();
         analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.15;
+        analyser.smoothingTimeConstant = 0.1;
         source.connect(analyser);
 
         const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -49,7 +56,7 @@ export function useSnapDetection({ enabled, sensitivity, onSnap }: UseSnapDetect
           if (cancelled) return;
           analyser.getByteFrequencyData(freqData);
 
-          // Low-frequency band (~100Hz - 700Hz, bins 1..8) -> speech, thuds, claps
+          // Low-frequency band (~100Hz - 700Hz, bins 1..8) -> speech, thuds, claps, room rumble
           let lowSum = 0;
           for (let i = 1; i <= 8; i++) {
             lowSum += freqData[i];
@@ -65,19 +72,31 @@ export function useSnapDetection({ enabled, sensitivity, onSnap }: UseSnapDetect
 
           setAudioLevel(Math.min(100, Math.round((avgHigh / 255) * 100)));
 
-          const threshold = Math.max(26, 120 - sensitivityRef.current * 9);
+          const threshold = Math.max(32, 130 - sensitivityRef.current * 9);
           const spike = avgHigh - prevHigh;
           const now = performance.now();
 
-          // Genuine snap: sharp high-freq spike that is stronger than low-freq rumble/claps
-          const isCrispSnap = avgHigh > threshold && spike > threshold * 0.45 && avgHigh > avgLow * 0.85;
+          // Genuine snap:
+          // 1. Exceeds sensitivity threshold
+          // 2. Clearly rises above the adaptive background noise floor
+          // 3. Has a sharp transient spike
+          // 4. High-frequency snap energy dominates low-frequency noise/speech/claps
+          const isCrispSnap =
+            avgHigh > threshold &&
+            avgHigh > noiseFloor + threshold * 0.55 &&
+            spike > threshold * 0.55 &&
+            avgHigh > avgLow * 1.15;
 
-          if (isCrispSnap && now - lastSnapRef.current > 800) {
+          if (isCrispSnap && now - lastSnapRef.current > 850) {
             lastSnapRef.current = now;
             onSnapRef.current();
           }
 
-          prevHigh = avgHigh * 0.65 + prevHigh * 0.35;
+          // Slowly adapt noise floor when not snapping
+          if (!isCrispSnap) {
+            noiseFloor = noiseFloor * 0.95 + avgHigh * 0.05;
+          }
+          prevHigh = avgHigh * 0.6 + prevHigh * 0.4;
           rafId = requestAnimationFrame(detect);
         };
 
